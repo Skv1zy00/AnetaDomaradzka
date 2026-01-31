@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>ANTY DOMARADZKA</title>
+
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Nazi_Swastika.svg/250px-Nazi_Swastika.svg.png" type="image/png">
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Orbitron', sans-serif;
+  position: relative;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+
+.center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  text-align: center;
+  font-size: 2rem;
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #fff,
+    0 0 30px #fff,
+    0 0 40px #fff;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #fff,0 0 10px #fff,0 0 20px #fff,0 0 30px #fff,0 0 40px #fff; }
+  to   { text-shadow: 0 0 10px #fff,0 0 20px #fff,0 0 30px #fff,0 0 40px #fff,0 0 50px #fff; }
+}
+
+.button-container {
+  position: absolute;
+  bottom: 50px;
+  width: 100%;
+  text-align: center;
+}
+
+.fancy-button {
+  background: linear-gradient(45deg, #00bfff, #ff7f50);
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0,191,255,0.5), 0 0 20px rgba(255,127,80,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fancy-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(0,191,255,0.8), 0 0 30px rgba(255,127,80,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Gwiazdy -->
+<script>
+for(let i=0; i<120; i++){
+  let star = document.createElement('div');
+  star.className = 'star';
+  star.style.top = Math.random()*100 + 'vh';
+  star.style.left = Math.random()*100 + 'vw';
+  star.style.width = star.style.height = (Math.random()*3 + 1) + 'px';
+  star.style.animationDuration = (Math.random()*2 + 1) + 's';
+  document.body.appendChild(star);
+}
+</script>
+
+<div class="car"></div>
+
+<div class="center-text">
+  Ta strona powstała aby tepic takich nauczycieli jak aneta domaradzka.
+</div>
+
+<div class="button-container">
+  <button class="fancy-button" onclick="window.open('https://pornhub.com/', '_blank')">
+    Zobacz filmik
+  </button>
+</div>
+
+<script>
+const car = document.querySelector('.car');
+let posX = window.innerWidth/2;
+let posY = window.innerHeight/2;
+let velX = 4;
+let velY = 3;
+
+function animateCar() {
+  const width = car.offsetWidth;
+  const height = car.offsetHeight;
+
+  posX += velX;
+  posY += velY;
+
+  if(posX + width/2 >= window.innerWidth || posX - width/2 <= 0) velX *= -1;
+  if(posY + height/2 >= window.innerHeight || posY - height/2 <= 0) velY *= -1;
+
+  car.style.left = posX + 'px';
+  car.style.top = posY + 'px';
+
+  requestAnimationFrame(animateCar);
+}
+
+animateCar();
+</script>
+
+</body>
+</html>
